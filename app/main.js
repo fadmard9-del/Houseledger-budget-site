@@ -15,6 +15,7 @@
     '/bills': 'bills',
     '/goals': 'goals',
     '/insights': 'insights',
+    '/about': 'about',
   };
 
   function currentRoute() {

@@ -86,6 +86,8 @@
       + statCard('Left to spend', F.rp(t.leftToSpend), 'Includes ' + F.rp(t.unallocated) + ' not yet allocated to any category')
       + statCard('Saved this month', F.rp(t.groups.Savings ? t.groups.Savings.actual : 0), 'Savings rate ' + t.savingsRate + '% of income')
       + '</section>'
+      + '<section class="panel story"><h3>The story of this month</h3>'
+      + '<p>November had one surprise and one save. The surprise: <strong>shopping ran Rp 112.400 over plan</strong>, almost all of it one pair of school shoes for Nadia that could not wait for a sale. The save: Sari\'s online shop paid out Rp 1.350.000, half again its usual month, and the extra went where the family rule sends windfalls — the buffer swallowed the shoes, groceries stayed Rp 352.500 under plan, and no savings transfer was touched. October\'s lesson is still on the fridge: eating out crept 20% over plan during the birthday weeks, which is why December\'s eating-out envelope is written down before the month begins, not after.</p></section>'
       + '<section class="grid-2"><div class="panel"><h3>Budget health — closest to the line</h3><ul class="clean">' + healthRows + '</ul>'
       + '<p><a href="#/budget">Open the full budget planner →</a></p></div>'
       + '<div class="panel center"><h3>Where the money went</h3>' + C.groupDonut(t.groups, t.actual)
@@ -182,7 +184,7 @@
     return '<div class="goal"><div class="row-between"><strong>' + esc(g.name) + '</strong><span class="tag tag-ok">' + pctDone + '%</span></div>'
       + bar(pctDone, 'ok')
       + '<div class="row-between small"><span>' + F.rp(saved) + ' saved</span><span class="muted">target ' + F.rp(g.target) + '</span></div>'
-      + (compact ? '' : '<p class="small">' + esc(g.note) + '</p>')
+      + (compact ? '' : '<p class="small">' + esc(g.note) + '</p><p class="small muted">' + esc(g.due) + '</p>')
       + '<div class="row-between small"><span class="muted">' + F.rp(g.monthly) + ' a month · about ' + monthsLeft + ' months to go</span>'
       + '<button type="button" data-action="contribute" data-goal="' + g.id + '">Add Rp 250.000</button></div></div>';
   }
@@ -230,12 +232,26 @@
       + '<p class="small">Three moves for December, already in its plan: groceries rise to ' + F.rp(3400000) + ' for the holiday month, the holiday fund steps up to ' + F.rp(800000) + ', and shopping gets a hard ' + F.rp(900000) + ' envelope that includes gifts — once it is gone, it is gone.</p></div></section>';
   }
 
+  // ---------------- About ----------------
+
+  function viewAbout() {
+    return '<section class="hero"><div><h2>About the Hartonos — and how they budget</h2>'
+      + '<p>Bima (36) coordinates logistics for a distribution company; Sari (34) teaches part-time and runs a small online shop from the kitchen table. Nadia is 9, Rizky is 6. They rent a two-bedroom house in Depok and commute into Jakarta. Two salaries and one side income: ' + F.rp(18750000) + ' in a good month, less when the shop is quiet.</p></div></section>'
+      + '<section class="grid-2"><div class="panel"><h3>The method: pay yourself first, on paper</h3>'
+      + '<p>The Hartonos run a simple envelope budget with one twist: savings are treated as bills. On the 12th, the day after both salaries land, standing transfers pay the emergency fund, the education fund and the holiday fund before any spending money is touched. What is left is divided into the envelopes on the planner page — these days they live in one spreadsheet and this site, not in paper envelopes.</p>'
+      + '<p>Two habits keep it working. Every bill is written down the day it is known, not the day it arrives. And the last Sunday of the month is a 20-minute money meeting: last month\'s misses, next month\'s plan, one decision each. October\'s decision was December\'s eating-out envelope; November\'s was sending the shop\'s extra payout to the buffer instead of upgrading a phone.</p></div>'
+      + '<div class="panel"><h3>Start this at your own kitchen table</h3>'
+      + '<p>1. Write down every income, exactly when it lands. 2. List the bills you already know for the next 3 months — rent, school, insurance, subscriptions. 3. Give savings a transfer date, like a bill. 4. Split what is left into a handful of envelopes you can name. 5. Meet once a month, briefly, and write the one decision down. The Hartonos\' first budget in 2021 had nine categories and lasted eleven days; this one has seventeen and has run for five years. Start smaller than you think.</p>'
+      + '<p class="small muted">A note on the figures: HouseLedger is an illustrative case study. The Hartonos are a composite family and every number is a realistic example built from typical Depok–Jakarta costs — not a real household\'s private records.</p></div></section>';
+  }
+
   window.HB_VIEWS = {
     dashboard: viewDashboard,
     budget: viewBudget,
     bills: viewBills,
     goals: viewGoals,
     insights: viewInsights,
+    about: viewAbout,
     billIsPaid: billIsPaid,
   };
 })();
